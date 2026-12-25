@@ -30,7 +30,7 @@ After entering the Lima VM, you can use this flake to bootstrap into project dev
 nix develop ~/lima-devshell
 
 # Option 2: Use flake URL (if you have network access)
-nix develop github:owner/lima-devshell
+nix develop github:bounded-systems/lima-devshell
 
 # Then navigate to your project and run its devshell
 cd /worktrees/io.github/pushd/percy/COMMERCE-4873
@@ -90,72 +90,6 @@ If guards fail, the command exits with clear error messages before launching Lim
 The bootstrap shell sets:
 - `NIX_CONFIG="experimental-features = nix-command flakes"` - Enables modern Nix features
 - `WORKTREES=/worktrees` - Common worktree root inside Lima
-
-## Home Manager Configuration (macOS)
-
-This flake includes a complete Home Manager configuration for macOS, designed to work with [Determinate Systems Nix Installer](https://determinate.systems/nix-installer).
-
-### Prerequisites
-
-1. **Install Nix with Determinate Systems installer**:
-   ```bash
-   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
-   ```
-
-2. **Install Home Manager** (if not already installed):
-   ```bash
-   nix run home-manager/master -- init --switch
-   ```
-
-### Activating the Configuration
-
-From this repository directory:
-
-```bash
-# Switch to the Home Manager configuration
-home-manager switch --flake .#username@hostname
-```
-
-Or using the flake directly:
-
-```bash
-# Build and switch in one command
-nix run home-manager/master -- switch --flake .#username@hostname
-```
-
-### What's Configured
-
-- **Packages**: nodejs, act, gnused, lima, yarn
-- **Git**: Full git with SSH signing via 1Password
-- **GitHub CLI**: Configured with SSH protocol
-- **direnv**: With nix-direnv support
-- **zsh**: With completion and `lima-devshell` function
-- **devcontainers-cli**: For VS Code devcontainers
-- **Environment**: PATH configured for Determinate Systems setup
-
-### Updating the Configuration
-
-After making changes to `flake.nix`:
-
-```bash
-# Rebuild and switch
-home-manager switch --flake .#username@hostname
-```
-
-### Using from a Different Location
-
-If you want to use this flake from elsewhere (e.g., as a remote flake):
-
-```bash
-# From any directory
-home-manager switch --flake github:owner/lima-devshell#username@hostname
-```
-
-Or if using a local path:
-
-```bash
-home-manager switch --flake /path/to/lima-devshell#username@hostname
-```
 
 ## Lima Templates
 
@@ -529,8 +463,8 @@ For a complete list of Lima-related projects, see the [lima-vm GitHub organizati
 
 ## Repository Structure
 
-- **Bare repo**: `~/.local/share/git/bare/io.github/owner/lima-devshell.git/`
-- **Worktree**: `~/.local/state/git/worktrees/io.github/owner/lima-devshell/`
+- **Bare repo**: `~/.local/share/git/bare/io.github/bounded-systems/lima-devshell.git/`
+- **Worktree**: `~/.local/state/git/worktrees/io.github/bounded-systems/lima-devshell/`
 
 Follows the same XDG-based git worktree pattern as other repos.
 
