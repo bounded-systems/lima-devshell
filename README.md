@@ -1,38 +1,25 @@
 # lima-devshell
 
-Bootstrap devshell for Lima VM environments and Home Manager configuration for macOS. This flake provides:
-- Minimal tooling needed to launch project devshells inside Lima VMs
-- Complete Home Manager configuration for macOS (integrated with Determinate Systems)
+A command that enters a Lima VM from macOS and runs `nix develop` on your project there. The flake's own devshell is a Rust toolchain for working on that command.
 
-## Purpose
+## What the devshell provides
 
-This flake serves two purposes:
-1. **Bootstrap devshell**: Provides minimal tooling (nix, git, curl, etc.) to run `nix develop` on project devshells inside the Lima VM
-2. **Home Manager config**: Manages your macOS home environment with packages, shell configuration, and tools
-
-## What It Provides
-
-- `nix` - Nix CLI for running `nix develop` on project flakes
-- `git` - Basic git operations
-- `curl` - Fetching things if needed
-- `cacert` - TLS certificate bundle
-- `bashInteractive` - Interactive bash shell
-- `direnv` - Environment variable management
+- `rustc`, `cargo`, `rustfmt`, `clippy`, `rust-analyzer`
+- `libgit2`, `pkg-config`
+- `git`, `just`, `nixpkgs-fmt`, `gdb`
 
 ## Usage
 
 ### Inside Lima VM
 
-After entering the Lima VM, you can use this flake to bootstrap into project devshells:
+After entering the Lima VM, open this flake's Rust shell, or go to a project and open its own:
 
 ```bash
-# Option 1: Use the flake directly
+# This flake's shell, from a clone or by URL
 nix develop ~/lima-devshell
-
-# Option 2: Use flake URL (if you have network access)
 nix develop github:bounded-systems/lima-devshell
 
-# Then navigate to your project and run its devshell
+# A project's shell
 cd /worktrees/io.github/pushd/percy/COMMERCE-4873
 nix develop .
 ```
@@ -65,7 +52,7 @@ limactl devshell --help
 
 #### Option 2: Direct Command
 
-The `lima-devshell` command (defined in Home Manager) automatically:
+The `lima-devshell` command automatically:
 1. Validates you're in a Git worktree under `~/.local/state/git/worktrees/`
 2. Maps the host path to `/worktrees/...` in Lima
 3. Enters Lima and runs `nix develop` on the project flake
@@ -87,7 +74,9 @@ If guards fail, the command exits with clear error messages before launching Lim
 
 ## Environment Variables
 
-The bootstrap shell sets:
+The devshell sets `RUST_BACKTRACE=1` and `RUST_LOG=debug`.
+
+The shell in the `lima-bootstrap` template sets:
 - `NIX_CONFIG="experimental-features = nix-command flakes"` - Enables modern Nix features
 - `WORKTREES=/worktrees` - Common worktree root inside Lima
 
