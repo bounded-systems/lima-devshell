@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Install limactl-devshell plugin wrapper
 # This script creates a symlink to make lima-devshell available as a Lima plugin
 #
